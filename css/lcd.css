@@ -1,0 +1,256 @@
+/* TFT SCREEN */
+.tft-screen {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.tft-frame {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  background: #0a0a2a;
+  border: 3px solid #333;
+  border-radius: 4px;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.6);
+  overflow: hidden;
+}
+
+.tft-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px;
+  font-family: 'Courier New', 'Consolas', monospace;
+  font-size: 10px;
+  color: #ccffcc;
+  scrollbar-width: thin;
+  scrollbar-color: #333 #0a0a2a;
+}
+
+.tft-content::-webkit-scrollbar { width: 6px; }
+.tft-content::-webkit-scrollbar-track { background: #0a0a2a; }
+.tft-content::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+.tft-encoders {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 6px 3px;
+  background: #1a1a1a;
+}
+
+.tft-encoder {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #555, #222);
+  border: 1px solid #444;
+  cursor: pointer;
+}
+
+.tft-encoder:hover { border-color: var(--accent); }
+
+/* TFT TABS */
+.tft-tabs {
+  display: flex;
+  gap: 1px;
+  padding: 2px;
+  background: #111;
+  border-top: 1px solid #333;
+  flex-shrink: 0;
+}
+
+.tft-tab {
+  flex: 1;
+  padding: 4px 2px;
+  border: 1px solid #333;
+  border-radius: 2px;
+  background: #222;
+  color: var(--text-dim);
+  font-size: 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.1s;
+}
+
+.tft-tab:hover { background: #333; color: var(--text); }
+.tft-tab.active {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+/* TFT PAGE STYLES */
+.tft-page {
+  min-height: 100%;
+}
+
+.tft-header {
+  font-size: 12px;
+  font-weight: 700;
+  color: #00ffcc;
+  border-bottom: 1px solid #1a4a3a;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.tft-section {
+  margin-bottom: 8px;
+  padding: 4px;
+  border: 1px solid #1a2a3a;
+  border-radius: 2px;
+  background: rgba(0, 20, 40, 0.3);
+}
+
+.tft-section-title {
+  font-size: 9px;
+  color: #ffcc00;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tft-param {
+  padding: 2px 4px;
+  font-size: 9px;
+  color: #aaffaa;
+  border-bottom: 1px solid rgba(50, 80, 50, 0.3);
+}
+
+.tft-param.tft-active {
+  background: rgba(0, 200, 100, 0.15);
+  color: #00ff88;
+}
+
+.tft-param.tft-dim { color: #556655; }
+
+.tft-home-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.tft-routing-grid,
+.tft-setup-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+/* FX RACK */
+.tft-fx-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.tft-fx-slot {
+  padding: 4px;
+  border: 1px solid #1a2a4a;
+  border-radius: 2px;
+  background: rgba(0, 10, 30, 0.5);
+}
+
+.tft-fx-slot.active { border-color: #00ccff; }
+
+.tft-fx-slot-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.tft-fx-slot-num {
+  color: #ffcc00;
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.tft-fx-slot-type {
+  color: #667;
+  font-size: 8px;
+}
+
+.tft-fx-select {
+  width: 100%;
+  background: #111;
+  color: #aaffaa;
+  border: 1px solid #2a4a2a;
+  font-size: 9px;
+  font-family: 'Courier New', monospace;
+  padding: 2px;
+  margin-bottom: 4px;
+}
+
+.tft-fx-param {
+  display: flex;
+  justify-content: space-between;
+  padding: 1px 0;
+  font-size: 8px;
+  color: #88aa88;
+}
+
+/* SCENES */
+.tft-scenes-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 6px;
+}
+
+.tft-scene-scroll {
+  max-height: 180px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #333 #0a0a2a;
+}
+
+.tft-scene-item {
+  display: flex;
+  gap: 8px;
+  padding: 3px 4px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-size: 9px;
+}
+
+.tft-scene-item:hover { background: rgba(0, 200, 255, 0.1); }
+.tft-scene-item.selected { border-color: var(--accent); background: rgba(0, 200, 255, 0.15); }
+.tft-scene-item.stored .tft-scene-name { color: #00ff88; }
+
+.tft-scene-num { color: #667; min-width: 28px; }
+.tft-scene-name { color: #556655; }
+
+.tft-scene-buttons, .tft-cue-info {
+  margin-top: 4px;
+}
+
+.tft-btn {
+  display: block;
+  width: 100%;
+  padding: 4px 8px;
+  margin-top: 3px;
+  background: #222;
+  border: 1px solid #444;
+  border-radius: 2px;
+  color: #aaffaa;
+  font-size: 9px;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  text-align: center;
+}
+
+.tft-btn:hover { background: #333; border-color: var(--accent); }
+
+.tft-btn-go {
+  background: #1a3a1a;
+  color: #00ff88;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px;
+  border-color: #00aa44;
+}
+
+.tft-btn-go:hover { background: #2a5a2a; }
